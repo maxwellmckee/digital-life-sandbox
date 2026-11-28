@@ -4,6 +4,8 @@ What changed, newest first. Each entry is a commit on `main`.
 
 ## Unreleased
 
+- **Corrections.** Several published claims about division, FED and the membrane prototype were wrong or overstated.
+  They are fixed in the docs and help, and listed in RESEARCH.md, "Corrections (2026-11-28)".
 - **The big picture.** docs/OVERVIEW.md explains the project in ten minutes: the rules of the game (bottom-up only),
   the process from growing to cutting to the dish, the rules particles follow today, where it stands and where it is
   headed, with links to the details. The README links it at the top.
@@ -18,22 +20,22 @@ What changed, newest first. Each entry is a commit on `main`.
   MEMBRANES line on its card); any other dish and EMPTY turn it off, and specimen tests run without it.
 - **Membrane prototype (research only, off).** Three particle-level rules in the Incubator, all at 0 and not on
   screen, so dishes run exactly as before: crowding shades regrowth, crowding blocks flow, and rim particles pump
-  food inward at an energy cost (`ARENA.membrane`). Tried on six fed specimens, they gave no division or budding
-  and did not raise the food inside bodies (RESEARCH.md, "A membrane prototype").
+  food inward at an energy cost (`ARENA.membrane`). Tried on fed specimens (the final, inward pump on four of
+  them), no division or budding was seen (RESEARCH.md, "A membrane prototype").
 - **Fixed:** two bodies that touched for a moment and parted again could be counted as a division. A body that has
   just absorbed another now cannot divide for 2,000 steps, and a body that runs into another counts as absorbed.
 - **BIOLOGY: FED.** A fourth Microscope biology: living cells on a real broth, with the Incubator's food rules. Food
   regrows like sunlight and is the only energy; cells eat what they can digest (best in their sweet spot, and only in
   company), pay for living, divide and give their matter back when they die. A FOOD slider sets the broth, and a slide
-  gets the same food per cell at every size, so Batch breeding carries over to Solo. OFF, VEINS and CELLS run exactly
-  as before. In a test of all 34 saved slides, cuts from FED slides kept their size in the dish instead of losing
-  two thirds of it first, and most ended larger (RESEARCH.md, "Breeding on real food").
+  gets the same food per cell at every size. OFF, VEINS and CELLS run exactly as before. Whether cuts from FED slides
+  do better in a dish is not settled: the first comparison did not match cut sizes (RESEARCH.md, "Breeding on real
+  food").
 - **Real divisions.** A strain's DIVISIONS now counts only a body becoming two that both live on: both pieces solid
   bodies rather than thin walls, the smaller holding at least 15% of the parent, and both alive and apart 2,000 steps
   later (the number waiting shows splits still being judged). The display says DIVISION and names the strain when one is
   confirmed. Bodies are now counted every 100 steps of the dish rather than twice a second, so a dish is judged the
-  same way at any speed, with no cost to speed. Research behind it: in the dishes and specimens tried so far, no body
-  divides yet; the many splits counted before were bridges and walls (RESEARCH.md, "Looking for division").
+  same way at any speed, with no cost to speed. Small bodies are too coarse on the grid to be judged. Research behind it:
+  no division was seen that this check can judge (RESEARCH.md, "Looking for division").
 - **A new dish waits for PLAY.** The Incubator no longer runs before anything is placed: a new dish waits, paused,
   while you place specimens, PLAY glows and the display reads PRESS SPACE TO START. EMPTY makes a new dish that
   waits again, and the Microscope and the Incubator each keep their own PLAY and PAUSE. The moment a new dish first
@@ -45,9 +47,9 @@ What changed, newest first. Each entry is a commit on `main`.
   or patches on by surprise.
 - **Fixed:** the readouts left of the dish ran into its tick ring (about 56 pixels in a 1,600-wide window, more in
   smaller ones). They now fill only the space left of the ring.
-- **Gentler, richer dishes.** A side-by-side test of four versions found that the newest default dish starved:
-  dishes of fresh specimens shrank to 8 to 19% of their places, because predators, two foods and patchy food, all on
-  from the start, each cost a dish already near starvation. New dishes now start with HUNTING 0, PATCHES 0 and ONE
+- **Gentler, richer dishes.** A side-by-side test of four versions found that the newest default dish shrank:
+  dishes of fresh specimens fell to 8 to 19% of their places, and in one set predators, two foods and patchy food
+  each did it alone. Why is not settled; more food did not stop it. New dishes now start with HUNTING 0, PATCHES 0 and ONE
   food (all still on their sliders), and food grows back half as fast again (0.009 instead of 0.006). Test dishes now
   hold 53 to 56% of their places at 20,000 steps, with every strain alive. Saved dishes and specimen tests get the same
   food as before, so they run exactly as they did (RESEARCH.md, "Why dishes grew sparse").

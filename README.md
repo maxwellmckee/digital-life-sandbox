@@ -96,10 +96,10 @@ The goal is digital life that holds together as individuals. Where it stands:
 | Individuals rather than mush | **Done** | Digestion needs kin around, and holding together is an inherited gene |
 | Competition, coexistence and predators | **Done** | Strains trade ground; patchy food, two foods and hunting are optional challenges |
 | Cell-like structures that form on their own | **Done** | Membranes enclosing bodies form in dishes; the cell finder boxes and scores them |
-| Specimens bred to live on food | **Done** | BIOLOGY: FED; across 34 slides, fed cuts typically kept their size where saved ones lost two thirds |
-| Real divisions told from look-alikes | **Done** | Bridges, walls, specks and bodies that touch and part are not counted |
-| Homeostasis: an inside the cell maintains | Not yet | Bodies' middles hold less food than the broth, and a membrane prototype did not change that |
-| Whole bodies that divide | Not yet | None so far: cores split, but bodies never part ([the search for division](docs/DIVISION.md)) |
+| Slides grown on real food | **Built** | BIOLOGY: FED. How much it helps in a dish is not settled: the first comparison did not match cut sizes ([corrections](docs/RESEARCH.md#corrections-2026-11-28)) |
+| Real divisions told from look-alikes | **Partly** | Bridges, walls, specks and bodies that touch and part are not counted, but small bodies are too coarse on the grid to judge |
+| Homeostasis: an inside the cell maintains | Not yet | Bodies' middles hold less food than the broth, and a membrane prototype did not clearly change that |
+| Whole bodies that divide | Not yet | None the current check can see ([the search for division](docs/DIVISION.md)) |
 | Membrane material made by the particles | Not yet | Today's rims are dense particles and their trails, not a material they make |
 | Cell types (a rim and a core with different jobs) | Not yet | Planned as two modes per particle |
 | Open-ended evolution over long runs | Not yet | Strains drift and compete, but new kinds of body have not appeared |
@@ -143,8 +143,8 @@ with PNG and MP4 export and Help everywhere.
 
 **Next:**
 
-1. A body that loosens as it grows, so a body with two cores can part ([the search for division](docs/DIVISION.md)).
-2. Breeding on FED across generations, so selection can favor whatever divides.
+1. A division check that can see small bodies, and the division search rerun with it ([the search for division](docs/DIVISION.md)).
+2. The FED comparison redone with matched cuts and several seeds, then breeding on FED across generations.
 3. Membrane material made by the particles themselves.
 
 Every idea, with what it is for, its size and whether it is done, is kept in [IDEAS.md](docs/IDEAS.md).

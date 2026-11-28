@@ -2,7 +2,7 @@
 
 A ten-minute read: what this project is, its rules, how it works, where it stands, and where to find the details.
 Written so either of us can pick up the thread after a burst of changes. When the big picture changes, this page
-changes with it. Last brought up to date on 2026-11-27.
+changes with it. Last brought up to date on 2026-11-28.
 
 ## In one paragraph
 
@@ -112,21 +112,25 @@ inward) exists for research and is off. Details: [ARCHITECTURE: How it works](AR
 
 **Achieved** (the full table is in the [README](../README.md#milestones)): organisms that grow bodies; specimens cut
 from living bodies; energy only from food; lasting individuals rather than mush; competition, coexistence and
-predators; cell-like structures that form on their own and are found and scored; specimens bred to live on food
-(across 34 slides, fed cuts kept their size where others lost two thirds); and real divisions told apart from
-look-alikes.
+predators; and cell-like structures that form on their own and are found and scored.
+
+**Built, but not settled:** slides grown on real food (FED): the first comparison did not match cut sizes, so how much
+it helps in a dish is unknown. And a division check that rejects look-alikes but cannot judge small bodies. Several
+claims made about both were corrected on 2026-11-28 ([Corrections](RESEARCH.md#corrections-2026-11-28)).
 
 **Not yet:** whole bodies that divide; homeostasis, an inside that a cell maintains; membrane material made by the
-particles; cell types; open-ended evolution. Division has been the main hunt. Cores can split, as in Amoeba K-461, but
-bodies never part: nothing makes a large body unstable, because the rules that hold a small body together hold a large
-one just as well. The whole story, with pictures: [The search for division](DIVISION.md).
+particles; cell types; open-ended evolution. Division has been the main hunt. None
+has been seen that the current check can judge, and why is an open question. The whole story, with pictures:
+[The search for division](DIVISION.md).
 
 ## Where it is headed
 
-1. **A body that loosens as it grows** ([IDEAS B6](IDEAS.md)), so a body with two cores could part at its waist.
+1. **Measure properly first:** a division check that can see small bodies, K-461 watched closely from its first step,
+   and the FED comparison redone with matched cuts, several seeds and more combinations of specimens.
 2. **Breeding on FED across generations**, so selection itself can favor whatever divides.
 3. **Particles with two modes** ([IDEAS B1](IDEAS.md)), the first step toward cell types such as a rim and a core.
-4. Further out: membrane material made by the particles, and long runs judged for open-ended evolution.
+4. Further out: membrane material made by the particles, and long runs judged for open-ended evolution. **A body that
+   loosens as it grows** ([IDEAS B6](IDEAS.md)) is on hold until its evidence is checked.
 
 ## How we work
 

@@ -10,6 +10,30 @@ without predators, patches or a second food since that section too. Names follow
 first called the Arena, the Archive the Library, the specimen deck the drawer, and a strain a lineage or founder; older
 commits and changelog entries keep the old names. The search for division is gathered in [DIVISION.md](DIVISION.md).
 
+## Corrections (2026-11-28)
+
+Claims published on 2026-11-27 that the data does not support, now fixed where they stood. The commit message of cea15c8
+still carries the third and fourth.
+
+- **Amoeba K-461's core did not visibly split in two.** A picture at step 100, saved but not looked at, shows the middle
+  two-core figure eight already there, and the top body as one rod. At step 4,000 the top halo held a dot and a streak,
+  which were read as one core about to become two. Idea B6 rested on this.
+- **The division check is blind to small bodies** ([Looking for division](#looking-for-division)), and can lose a split
+  when a piece dips below its smallest body for one count. Both were suspected while the check was built and not
+  reported. K-461's top rod became two tracked bodies, apart at step 28,000, and no lasting split was logged.
+- **The FED comparison was not matched.** It said fed cuts start smaller, so that end counts were fair. 9 of 32 fed cuts
+  started larger, 8 of them among the 16 that ended larger. "Most ended larger" was half. Shares of the placed
+  particles depend on starting size too. One run and one seed each.
+- **FED at "three sizes" was two:** a Batch tile and LOW are the same size, and one organism was tried.
+- **The membrane prototype:** the inward pump ran on four specimens, not six; the six-specimen run used a first pump that
+  fed the rim itself. Without the rules not all six grew or held (Bold Azure Islands fell from 128,000 particles to
+  18,000). Shading's effect on form was stated without looking at the pictures.
+- **Halos may be reaction fields.** K-461 and Bold Azure Islands both carry one, and particles and field were never
+  measured apart, so "a shared halo holds the cores together" was not shown.
+- **Set a's walls:** pieces were not all at solidity 0 to 0.04. In the 6 lasting splits logged in full, each had at
+  least one piece at 0.01 or under, and the others reached 0.22.
+- **"Starved":** set a's collapse was put down to starvation, but 2.7 times the food did not stop it.
+
 ## The central idea
 
 Breeding originally copied only settings, so every child regrew from nothing. Living things also inherit **organized matter**: a cell receives its parent's membrane, cytoplasm and internal structure, along with its genes. The sandbox now does the same. A child wakes up inside its parent's grown body with changed rules, and that body has to adapt or dissolve.
@@ -883,13 +907,13 @@ dish's places and set b 29%.
 | Plus patches, two foods, inherited cohesion and predators, with new dishes at PATCHES 0.5, TWO foods, HUNTING 0.5 (22f8b88) | 45 / 24 / 8% | 26 / 12 / 19% |
 
 Pictures: [set a](research/sparse-versions-set-a.webp) and [set b](research/sparse-versions-set-b.webp) on each version,
-and [what caused the starving](research/sparse-causes.webp).
+and [each addition on its own](research/sparse-causes.webp).
 
 - **Not the step rate.** At 8X every version ran 360 to 480 steps a second in a 1× dish on an RTX 4070; the newest
   took 1.5 ms a step, no more than older ones.
 - **Slow to take shape was a die-back.** Before energy was conserved, a dish filled within 1,000 to 2,500 steps. Since,
   the placed copies first shrink, and new growth starts only after 5,000 to 10,000 steps.
-- **The newest default dish starved.** Set a on three seeds ended at 8, 9 and 13% of its places, against 31% every time
+- **The newest default dish collapsed in set a.** Set a on three seeds ended at 8, 9 and 13% of its places, against 31% every time
   with the four additions switched off (which reproduced the previous version exactly). With one addition on and the
   others off, set a ended at 6% with predators, 11% with two foods (losing a strain), 19% with patches and 29% with
   inherited cohesion; with any one switched off and the other three on, it still fell to 6 to 13%. Its winding-membrane
@@ -899,8 +923,9 @@ and [what caused the starving](research/sparse-causes.webp).
   by 20,000 steps. More food did make set b richer: 19% at the default, 30% at FOOD 1, 45% with twice the sunlight and
   62% with both, its lace strain spreading across the glass.
 
-Specimens come from the Microscope, where food never runs out and no one hunts, and the dish was already near
-starvation after digestion came to need company; each challenge, on from the start, tipped it over. So new dishes now
+Why is not settled: since more food did not stop it, it was not simply starvation. Specimens come from the Microscope,
+where food never runs out and no one hunts, which may be part of it. As predators, two foods and patches each shrank
+set a on their own, new dishes now
 start gentle, with PATCHES 0, ONE food and HUNTING 0 (the sliders are still there), and sunlight grows food back half
 as fast again as before (0.009 instead of 0.006). Twice the sunlight was tried first: at FOOD 1 both sets then filled
 every place by 20,000 steps, so room limited growth again instead of food. Saved dishes open with their FOOD rescaled
@@ -931,6 +956,8 @@ Limits:
 
 ### Looking for division
 
+**Corrected:** see [Corrections](#corrections-2026-11-28).
+
 The whole search for division, with pictures, is gathered in [DIVISION.md](DIVISION.md).
 
 Reproduction is the one hallmark of life the dish does not yet show at the level of whole bodies: particles divide,
@@ -941,32 +968,30 @@ tracker counted bodies every 100 steps, noted for every new body the body it spl
 - **both pieces live on**, still separate, 2,000 steps later;
 - **the smaller piece holds at least 15%** of the parent, so shedding a speck does not count;
 - **both pieces are bodies, not walls**: at least 20% of each one's 20-pixel squares have all four neighbors in the
-  same body. A thin wall or thread scores near 0, a compact body 0.3 to 0.6.
+  same body. A thin wall or thread scores near 0, a large compact body 0.3 to 0.6. A body of three or four squares
+  scores 0 and a 3×3 block 0.11, so small compact bodies fail it too.
 
 What it found, with the new defaults:
 
 | Dish | Splits | Both pieces lived 2,000 steps | Passing all three |
 |---|---|---|---|
-| Set a (four strains), 20,000 steps | 85 in its membrane strain (Vitta) | 8 | 0: all were walls (solidity 0 to 0.04) |
+| Set a (four strains), 20,000 steps | 85 in its membrane strain (Vitta) | 8 | 0 |
 | Set a, its two oval ringed cells | 0 | 0 | 0 (solidity 0.48 and 0.56; they never split) |
 | Set b (four strains), 30,000 steps | 25 | 0 | 0 |
 | Eight saved specimens alone, each 20,000 steps | 5 to 221 each | 0 to 29 | 0 |
 
-The specimens tried alone were the eight whose specimen test ended in two or more pieces. Six spread into threads or one
-sprawling body, and their lasting splits were threads breaking. Without the solidity test, set a's membrane strain
-would have shown 12 "divisions" over 30,000 steps, five of them in a second or third generation, but pictures of its
-body map show these are stretches of a membrane network coming apart as it rearranges, not cells dividing.
+The specimens tried alone were eight whose specimen test ended in two or more pieces. By their solidity, six spread thin;
+their pictures were not looked at. Without the solidity test, set a's membrane strain would have shown 12 lasting splits
+over 30,000 steps; body maps around a few of them show stretches of a membrane network coming apart as it rearranges.
 
-The nearest thing to reproduction is **Amoeba K-461**. Its bodies are glowing cores in round halos. By 4,000 steps one
-core had stretched into a streak; by 12,000 it had become two cores in a halo pinched into a figure eight, the shape of
-a cell about to divide, and another body held two cores in one halo. Over 40,000 steps neither pair separated, and one
-pair's cores ran back together. Division begins here but is never finished
-([K-461 and the walls that were counted as divisions](research/division-search-k461-and-walls.webp)). (Bold Azure Islands, grown on FED, shows the
-same figure eight the other way round: two cores whose halos fuse; see [Breeding on real food](#breeding-on-real-food-fed).)
+**Amoeba K-461 is an open case.** Its middle halo held two cores in a figure eight at step 100 and throughout, so that is
+not a division. Its top body was one rod at step 100; by 4,000 the tracker saw two bodies there, a dot and a streak,
+still two at 28,000 and one by 36,000 ([pictures from step 4,000](research/division-search-k461-and-walls.webp)). The
+check logged no lasting split. K-461 carries reaction fields (one at feed 0.0367, kill 0.0649), so its halos may be the field.
 
-So no whole body divides in these dishes yet. Nothing in the rules makes splitting pay: a body that holds together eats
-better (digestion needs company) and is safer from predators, and with even food there is no reason for its halves to
-part. Selection could favor it where food moves (PATCHES), if a body that splits can follow two patches, but only once
+So the check found no division in these dishes, and why none was seen is a guess: splitting may not pay, since a body
+that holds together eats better (digestion needs company) and is safer from predators, and with even food its halves
+have no reason to part. Selection could favor it where food moves (PATCHES), if a body that splits can follow two patches, but only once
 specimens are bred under the dish's own physics ([IDEAS](IDEAS.md), C3). The tracker's three tests are the yardstick
 for that.
 
@@ -978,6 +1003,8 @@ confirms one real division and rejects a wall breaking, a pinched-off speck, a s
 dies and one too recent to judge; loosening the solidity or the share test lets the wall or the speck through.
 
 ### Breeding on real food (FED)
+
+**Corrected:** see [Corrections](#corrections-2026-11-28).
 
 The dish's die-back comes from a mismatch: slides are bred in the Microscope, where food never runs out, and their cuts
 then have to live on a finite broth. BIOLOGY: FED gives the Microscope the Incubator's food rules as a fourth biology,
@@ -994,8 +1021,8 @@ beside OFF, VEINS and CELLS, which run exactly as before:
   it sets how well the agent digests, times cooperative digestion (a Hill curve of that level), so a loner can barely
   eat, as in the dish.
 - **The same food per agent at every size.** The grid is fixed, so a spot serves about one agent place in a Batch tile
-  and four on a MED slide; a full spot holds food in proportion. The same organism levelled off at 52% of its places in
-  a Batch tile, 52% at LOW and 50% at MED, so what is bred in Batch carries over to Solo. METABOLISM's default runs FED
+  and four on a MED slide; a full spot holds food in proportion. One organism levelled off at 52% of its places in
+  a Batch tile (the same size as LOW) and 50% at MED. METABOLISM's default runs FED
   at the Incubator's pace.
 
 Checks: a fed run repeats exactly, and with no regrowth everything a fed slide holds (broth, matter and energy) falls by
@@ -1014,18 +1041,20 @@ defaults for 10,000 steps.
 | Particles at 10,000 steps, FED against as saved | | more in 16 pairs, fewer in 4, about the same in 12 (typically 1.45 times) |
 | Real divisions | 0 | 0 |
 
-FED slides hold fewer agents (20 to 80% of their places), so their cuts start smaller; the end counts above compare
-the particles each actually had at 10,000 steps. The largest gains were Feathered Silver Honeycomb (19,000 particles as
+**This comparison was not matched.** Each cut was taken automatically, so its size differed between the two: 9 of 32 fed
+cuts were larger than the saved one (8 of them among the 16 that ended larger; Feathered Silver Honeycomb's was 4.5
+times larger) and 23 smaller. Shares of the placed particles depend on starting size as well, so neither measure shows
+how much FED helps. The largest gains were Feathered Silver Honeycomb (19,000 particles as
 saved, 134,000 fed), Flowing Blue Islands, Silver Honeycomb and Azure Lace; in the three of these pictured, a thread or
 scrap as saved became a network of chambers fed. The four losses (Silver Web V, Sparse Azure Islands, Bold Silver Islands, Bold Cyan Web) were
 specimens that already did well as saved ([four slides as saved and fed, with their cuts](research/fed-slides-and-their-cuts.webp)).
 Bold Azure Islands, fed, ended as two ringed cells joined in a figure eight,
-which looked like a division under way. Watched alone for 60,000 steps on three dish seeds, it was the opposite: its cut
-broke into up to 30 pieces, two cores from the cut survived (about 9,000 particles by step 10,000), each grew its own
-halo, the halos pressed into the figure eight, and by 35,000 to 40,000 steps they merged into one compact body
-(solidity 0.82) that kept growing, to 37,000 to 39,000 particles, with both cores still inside, like a cell with two
-nuclei. The app judged no division; its 8 to 10 candidate splits a run each lost a piece within 100 to 1,100 steps.
-Cores that sit together in one body, as in Amoeba K-461, are fusion, not fission ([the pair fusing](research/fed-pair-fusing.webp)).
+which looked like a division under way. Watched alone for 60,000 steps on three dish seeds (pictured on one), its cut
+broke into up to 33 pieces; two cores, apart by step 5,000, survived (about 9,000 particles by step 10,000) and by 35,000
+to 40,000 steps were one tracked body (solidity 0.82) that kept growing, to 37,000 to 39,000 particles, with both cores
+visible. Its halo may be its reaction field: the tracker's bodies cover only the cores until they merge. The app judged
+no division; its 8 to 10 candidate splits a run each lost a piece within 100 to 1,100 steps
+([the pair fusing](research/fed-pair-fusing.webp)).
 
 **Does a food supply through the edge make bodies split?** A real cell is fed through its surface but eats with its
 whole volume, so the bigger it gets the hungrier its middle, which is one reason cells divide. In the dish food flows
@@ -1038,12 +1067,11 @@ slowed to a fifth as well. Food left in the broth, deep inside bodies, at their 
 | No vein flow | 0.28 / 0.75 / 1.0 | 0.53 / 0.97 / 1.0 | 31,000 | 40,000 steps | 0 |
 | Slow (spread 0.02, no vein flow) | 0.27 / 0.80 / 1.0 | 0.55 / 0.99 / 1.0 | 26,000 | 50,000 steps | 0 |
 
-Bodies already live on food that comes in through their edge: their middles hold about a third to half of what the open
-broth does, at every flow. Slower flow only made them grow more slowly. Nothing split. A surface-limited supply on its
-own does not divide a body here; something has to turn a hungry middle into a pinch.
+The middles hold about a quarter to just over half of what the open broth does, at every flow. Slower flow only made this
+pair grow more slowly, and the check found no division. One specimen on one seed.
 
-One run logged a division, at step 35,200 with no vein flow. Pictures showed the two cores never parted: they touched
-for one count, read as one body, then as two again, and both "pieces" lasted. The tracker now rules that out: a body
+One run logged a division, at step 35,200 with no vein flow. Six pictures around it show no change, so the two cores most
+likely touched for one count, read as one body, then as two again, and both "pieces" lasted. The tracker now rules that out: a body
 that has just absorbed another cannot divide for 2,000 steps, and a body that runs into another counts as absorbed
 even when the joined body takes its identity from the other. Rerun, the case reads 0 ([pictures around the logged
 division](research/touch-and-part.webp)).
@@ -1053,10 +1081,12 @@ food for one lifetime. Breeding on FED over generations, picking in Batch, is wh
 
 ### A membrane prototype
 
+**Corrected:** see [Corrections](#corrections-2026-11-28).
+
 A real cell's food crosses its membrane, so its inside is something it maintains, and food arriving through its
 outline while its whole area eats is one reason a growing cell divides. In the dish, sunlight regrows food everywhere,
-including inside bodies, so a body's middle is fed mostly by sunlight falling on it, which is why slower flow changed
-little (see [Breeding on real food](#breeding-on-real-food-fed)). A prototype adds three particle-level rules to the
+including inside bodies, which may be why slower flow changed
+little (not measured; see [Breeding on real food](#breeding-on-real-food-fed)). A prototype adds three particle-level rules to the
 Incubator, each a research setting in `ARENA.membrane`, all 0 and not on screen, so dishes run exactly as before (the
 Incubator fingerprint and every other check match):
 
@@ -1067,29 +1097,30 @@ Incubator fingerprint and every other check match):
   draw before the eaters, at most half of a cell a step. One food only.
 
 With all three on and no regrowth, a dish lost 5,647 over 300 steps against at least 1,729 in living costs, so no food
-is made. Six fed specimens of different kinds were each placed alone for 30,000 steps (shade 0.3, block 0.3, pump 0.002
-at cost 0.2, and a strong pump of 0.006 at cost 0.1):
+is made. Six fed specimens were each placed alone for 30,000 steps, one seed each, with shade 0.3 and block 0.3. The first pump
+(0.002 at cost 0.2) wrongly passed food into the rim particle's own cell. The pump above, corrected, ran on four of the
+six, at 0.002 and at 0.006 (cost 0.1):
 
 | Rules on | What happened | Divisions |
 |---|---|---|
-| None | All six lived and grew or held (13,000 to 414,000 particles) | 0 |
-| Shade | All smaller (Flowing Blue Islands II 164,000 against 414,000; Bold Azure-Teal Islands 52,000 against 158,000), forms unchanged | 0 |
-| Shade and block | Bold Azure-Teal Islands died out; Silver Honeycomb fell to 1,900 from 211,000; the rest smaller | 0 |
-| Shade, block and pump | Bold Azure-Teal Islands and, at the normal pump, Azure Lace died out; the food deep inside bodies stayed below their edges and the open broth (Bold Azure Islands 0.39, 0.81 and 1.0) | 0 |
+| None (six specimens) | All six lived, ending at 18,000 to 414,000 particles; five grew, and Bold Azure Islands fell from 128,000 to 18,000 | 0 |
+| Shade (six) | All smaller (Flowing Blue Islands II 164,000 against 414,000; Bold Azure-Teal Islands 52,000 against 158,000). Forms were not compared | 0 |
+| Shade and block (six) | Bold Azure-Teal Islands died out; Silver Honeycomb fell to 1,900 from 211,000; the rest smaller | 0 |
+| Shade, block and the first pump (six) | Bold Azure-Teal Islands and Azure Lace died out or nearly (482 particles); Silver Honeycomb fell to 1,400 | 0 |
+| Shade, block and the inward pump (four) | Bold Azure-Teal Islands died out at both strengths and Azure Lace nearly did (489) at 0.002; the food deep inside bodies stayed below their edges and the open broth (Bold Azure Islands 0.39, 0.81 and 1.0) | 0 |
 
 The one new form was Bold Azure Islands with the strong pump: instead of fusing into one body it filled the dish with a
-body rimmed with vacuole-like holes and holding 23 to 32 small granules, 35,000 particles against 18,000 without the
-rules. It hardly changed from 5,000 to 30,000 steps. Of its 190 splits, 37 were small pieces, and the 6 that lasted
-2,000 steps all broke off while the cut first came apart (steps 1,000 to 3,500): the granules are pieces of the cut
-kept alive, not buds ([rules off against the strong pump](research/membrane-prototype.webp),
+blue region, partly perhaps its reaction field, rimmed with vacuole-like holes and holding 23 to 32 small granules, 35,000
+particles against 18,000 without the rules. Pictures at 5,000, 15,000 and 30,000 steps look alike. Of its 190 splits, 37 were small pieces, and the 6 that lasted
+2,000 steps all broke off while the cut first came apart (steps 1,000 to 3,500): so no budding
+was seen ([rules off against the strong pump](research/membrane-prototype.webp),
 [close-ups](research/membrane-vacuoles-close-up.webp)).
 
-So food that has to come through a rim, as prototyped, gives neither division nor budding, and the pumps did not raise
-the food inside bodies. My reading: our bodies hold together equally well at any size, because homing, crowding and
-company for digestion work the same in a small body and a large one, so nothing makes a body unstable past some size.
-Two-core bodies (Amoeba K-461, Bold Azure Islands) show the cores can already form; what keeps them from parting is the
-shared halo. A rule that loosens a body's hold across a large body, such as particles keeping to their nearest core, is
-probably a better lever than food transport.
+So no division or budding was seen, and in the specimens that can be compared the inward pump did not clearly raise the
+food inside bodies above blocking alone (Bold Azure Islands 0.39 against 0.41). One untested guess is that homing,
+crowding and company for digestion hold a small body and a large one together equally well, so nothing makes a large one
+unstable. The further argument once made here, that cores already form and only a shared halo keeps them together, did
+not hold up.
 
 ### What is new here, honestly
 
