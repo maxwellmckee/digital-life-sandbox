@@ -13,7 +13,8 @@ commits and changelog entries keep the old names. The search for division is gat
 ## Corrections (2026-11-28)
 
 Claims published on 2026-11-27 that the data does not support, now fixed where they stood. The commit message of cea15c8
-still carries the third and fourth.
+still carries the third and fourth. What was measured afterwards, with a finer check and matched cuts, is in
+[Measuring again](#measuring-again).
 
 - **Amoeba K-461's core did not visibly split in two.** A picture at step 100, saved but not looked at, shows the middle
   two-core figure eight already there, and the top body as one rod. At step 4,000 the top halo held a dot and a streak,
@@ -33,6 +34,8 @@ still carries the third and fourth.
 - **Set a's walls:** pieces were not all at solidity 0 to 0.04. In the 6 lasting splits logged in full, each had at
   least one piece at 0.01 or under, and the others reached 0.22.
 - **"Starved":** set a's collapse was put down to starvation, but 2.7 times the food did not stop it.
+- **"The field fades back to plain broth where no strain keeps it":** it does not. It carries on by itself
+  ([What splits a thread](#what-splits-a-thread)). Found later the same day.
 
 ## The central idea
 
@@ -269,7 +272,8 @@ By the shape measure used above, the eight bodies' average likeness to themselve
 
 **How it works.** A cut from an organism with a reaction field takes the field from under the body, with the same soft edge as its trail. It also takes the field's recipe: the feed and kill rates of its Gray-Scott reaction, and how strongly its trails seed it. Each species records how strongly it followed or fled the field, on the dish's trail scale. The dish runs its own Gray-Scott field on the food grid, 480×270 like the Microscope's. A specimen placed at its true size lands with its field cells exactly on the dish's. A copy placed smaller has its field spread less, so the pattern shrinks with the body.
 
-The dish has no single recipe. Each particle carries its strain's recipe as a number into a small table and gives the recipe off where it lives, into maps that blur and fade like a trail. Each cell runs the recipe given off there, so a strain's field runs where the strain is, follows it as it moves, and fades back to plain broth where no strain keeps it. Strains with different fields can share the dish. Each species' trail seeds the field scaled by a third of its typical level at home, as the Microscope scales it, so a long-lasting trail doesn't seed more than a fleeting one.
+The dish has no single recipe. Each particle carries its strain's recipe as a number into a small table and gives the recipe off where it lives, into maps that blur and fade like a trail. Each cell runs the recipe given off there, so a strain's field runs where the strain is, follows it as it moves, and fades back to plain broth where no strain keeps it. (That last part was wrong: where no strain is, the field carries on by itself. See
+[What splits a thread](#what-splits-a-thread).) Strains with different fields can share the dish. Each species' trail seeds the field scaled by a third of its typical level at home, as the Microscope scales it, so a long-lasting trail doesn't seed more than a fleeting one.
 
 **Result.** Eight bodies from organisms with a field were run for 2,500 steps and compared with the same body alone at home, its field cut along with it ([sheet](research/field-carried.webp)):
 
@@ -984,7 +988,8 @@ The specimens tried alone were eight whose specimen test ended in two or more pi
 their pictures were not looked at. Without the solidity test, set a's membrane strain would have shown 12 lasting splits
 over 30,000 steps; body maps around a few of them show stretches of a membrane network coming apart as it rearranges.
 
-**Amoeba K-461 is an open case.** Its middle halo held two cores in a figure eight at step 100 and throughout, so that is
+**Amoeba K-461 was an open case, now settled:** with a finer check, its six pieces are separate from step 0 and no split is
+logged on three seeds ([Measuring again](#measuring-again)). What was seen before: its middle halo held two cores in a figure eight at step 100 and throughout, so that is
 not a division. Its top body was one rod at step 100; by 4,000 the tracker saw two bodies there, a dot and a streak,
 still two at 28,000 and one by 36,000 ([pictures from step 4,000](research/division-search-k461-and-walls.webp)). The
 check logged no lasting split. K-461 carries reaction fields (one at feed 0.0367, kill 0.0649), so its halos may be the field.
@@ -1044,7 +1049,7 @@ defaults for 10,000 steps.
 **This comparison was not matched.** Each cut was taken automatically, so its size differed between the two: 9 of 32 fed
 cuts were larger than the saved one (8 of them among the 16 that ended larger; Feathered Silver Honeycomb's was 4.5
 times larger) and 23 smaller. Shares of the placed particles depend on starting size as well, so neither measure shows
-how much FED helps. The largest gains were Feathered Silver Honeycomb (19,000 particles as
+how much FED helps. Redone with matched cuts, most of the gain turned out to be spread ([Measuring again](#measuring-again)). The largest gains were Feathered Silver Honeycomb (19,000 particles as
 saved, 134,000 fed), Flowing Blue Islands, Silver Honeycomb and Azure Lace; in the three of these pictured, a thread or
 scrap as saved became a network of chambers fed. The four losses (Silver Web V, Sparse Azure Islands, Bold Silver Islands, Bold Cyan Web) were
 specimens that already did well as saved ([four slides as saved and fed, with their cuts](research/fed-slides-and-their-cuts.webp)).
@@ -1121,6 +1126,152 @@ food inside bodies above blocking alone (Bold Azure Islands 0.39 against 0.41). 
 crowding and company for digestion hold a small body and a large one together equally well, so nothing makes a large one
 unstable. The further argument once made here, that cores already form and only a shared halo keeps them together, did
 not hold up.
+
+### Measuring again
+
+Measured on 2026-11-28, after the [corrections](#corrections-2026-11-28), with checks tested on cases with a known answer
+before they were trusted. Short answers: K-461 never divided; no body was seen growing and then dividing by the shape
+test; most of FED's advantage is that its cuts are spread thinner; and one specimen's threads do multiply, because they
+flee a chemical they leak.
+
+**A finer division check** (research only, not in the app) follows particles rather than 20-pixel squares. It draws bodies
+on a 5-pixel grid (bodies of 60 particles or more) and remembers which body each particle belonged to, so two bodies
+that touch keep their own identities until they have been one for 2,000 steps. A split counts if both pieces are apart
+2,000 steps later, the smaller holds at least 15% of the two, and both are compact (the largest disc that fits inside,
+over a disc of the same area, at least 0.45). Checked three ways:
+
+- **Made-up divisions** (a disc of particles that parts): it sees them from 300 particles up. The app's own check saw none
+  of 8 positions at each size up to 4,000 particles (radius 35 pixels), and all 8 from 6,000 particles (radius 60).
+- **Made-up look-alikes:** a wall breaking, a shed speck, a split that rejoins, bodies that touch and part, a half that
+  dies and a steady disc are all turned down.
+- **A real body cut in two by hand.** In seven live dishes the largest body was cut and half of it moved 160 pixels. The
+  finer check logged the cut at the next count every time; the app's check confirmed no division. Many halves rejoined
+  or were webs rather than discs, so only 1 of the 7 cuts passes the shape test too.
+
+**K-461 from its first step, on three seeds.** All six pieces, including the two cores in the top rod, are separate at
+step 0. No split was logged in 40,000 steps on any seed, and the middle two bodies counted as one from steps 19,600 to 28,100. Its halos
+are the reaction field: particles cover 1 to 8% of the field's area
+([from step 0: dish, particles and field](research/k461-from-step-0.webp)).
+
+**Every saved specimen again.** All 42 alone (20,000 steps), 12 random pairs (15,000), sets a and b, and fed Bold Azure
+Islands on three seeds. Of 8,363 splits logged, 516 lasted, 505 of those were not touch-and-part, 287 had a smaller piece
+of 15% or more, and 84 were compact too. 76 of the 84 came in the first 5,000 steps, as cuts settle, and are not all
+pictured. Six of the eight that came later were photographed close up, and two long runs (Amoeba DF-203 A, Fluvia DF-723 A)
+were watched to 40,000 steps. Three are the ring below beading. Set a's was dots touching and parting; TF-279 B's was a
+scrap breaking off and shrinking to about 100 particles; K-358's was a speck of 75 particles that grew to 330 among
+threads, its parent a scrap far away. DF-203 A's two sit in a cluster of dots that barely changes, seen only in
+whole-dish pictures. The other 203 splits had a thin piece and are not judged by this check.
+
+**A ring that beads.** Fluvia DF-723 A starts as one ring of 194,000 particles. As it shrinks (to 25,000 by step 10,000)
+it breaks into 28 pieces by step 6,000, 25 from step 16,000, nearly all settling near 1,000 particles and holding there
+to step 40,000, never splitting again ([ring to beads](research/fluvia-ring-to-beads.webp)). Two beads taken alone stayed one bead for 25,000
+steps. That is fragmentation as a body shrinks, not reproduction.
+
+**One thread becoming many.** In TF-279 B the number of bodies went from 8 at step 10,000 to 62 at 30,000, while its
+particles grew from 57,000 to 111,000; the other seed tried matched (8 bodies to 60, 56,000 particles to 115,000). The
+bodies are threads that swim, join and break. To see whether one thread does this alone, a thread was chosen at step
+22,000 (14,000 for Fluvia and K-358), every other particle removed, and the dish run on for 25,000 steps:
+
+| Started alone, left in its old dish | Particles | Bodies | Result |
+|---|---|---|---|
+| TF-279 B thread, 1,097 particles | 34,431 | 69 | grew and multiplied |
+| TF-279 B thread, 2,170 particles | 38,255 | 68 | grew and multiplied |
+| TF-279 B thread, 1,126 particles (other seed) | 1,845 | 6 | broke up, hardly grew |
+| TF-279 B round dot, 1,168 particles | 1,371 | 1 | stayed one |
+| Fluvia beads (two), 1,076 and 1,043 particles | 1,055 and 1,037 | 1 and 1 | stayed one |
+| K-358 threads (two), 989 and 1,644 particles | 465,211 and 226,235 | 137 and 47 | filled the dish with a web |
+
+This is the first time one body has become many in a dish. Why is the next section; a kept copy of the same thread, placed
+in a new dish, does not do it, and that turned out to be the copy's doing.
+
+### What splits a thread
+
+Measured on 2026-11-28 with Amoeba TF-279 B, on two dish seeds. Four threads were each put through the same eight
+conditions for 25,000 steps. Left in the dish it grew up in (exactly restored, every other particle removed), a thread became 33 to 87 bodies
+with the reaction field cleared, with the old trail cleared, with the broth full, with all three together, and with the field made to fade.
+None of these is needed. In a new dish, where the thread arrived through the app's KEEP and PLACE as they then were, it stayed **one** body, whether or not the old dish's
+field is laid over the new one (4 threads, 12 runs, always 1).
+
+**What KEEP leaves out.** TF-279 B was cut from a slide of three species, so its dish has three chemicals. Almost all of
+each thread particle's emission (98.4%) is the first; the rest is a trace of the other five, about 0.3% each, which
+arises by mutation. A kept body's PLACE dropped any chemical it gives off at under 2%. The kept thread therefore had one
+chemical where the thread had three, and lost the ones it would flee.
+
+**Fixed since.** A chemical now comes along if it is over 2% of what the body gives off **or** of the trail it leaves
+(emission over fading speed). The thread's leak is 0.3% of its emission but about a quarter of its trail. With the fix, the same
+eight runs (five threads, KEEP, then a brand new dish, 25,000 steps) all multiply: 64 to 86 bodies, where each had
+stayed one body or died. Of the 42 saved specimens, 9 were kept ones and 2 change (Amoeba C-569, Amoeba C-674), each gaining one
+chemical; on three seeds over 10,000 steps C-569 ends within about 6% on two seeds and 20% on the third, always 644 to 773 particles, and C-674 ends 5 to 12% smaller.
+Everything kept before is still kept.
+
+**The cause is a chemical the thread leaks and flees.** The second chemical fades slowly (it keeps 99.9% each step, so it builds up for
+about 1,000 steps) and spreads, and the thread's particles turn away from it (their response to it is -0.63). Checked in both directions, with the exact thread (its own
+particles, genes and energy) in a truly new dish (full broth, no field, no trail) of its own chemistry, for two threads
+from two dishes. (The number of bodies at 25,000 steps, with the particles in brackets.)
+
+| In a brand new dish | Thread 1 | Thread 2 |
+|---|---|---|
+| The exact thread | 83 (49,566) | 53 (24,720) |
+| It does not flee chemical 1 | **1** (26,094) | **1** (27,345) |
+| It leaks none, mutation off | **1** (23,801) | **1** (24,050) |
+| It leaks none, mutation on (the leak comes back, to about 1%) | 77 (51,593) | 67 (35,333) |
+| It leaks as it is, mutation off | 47 (59,517) | 47 (28,312) |
+| It does not flee chemical 1, mutation off | **1** (23,828) | **1** (25,010) |
+
+In the old dish too: with the response to the second chemical set to 0, all four threads stayed one body for all 25,000
+steps; with the response to the third chemical set to 0, all four multiplied ([the thread and the same thread without the
+response](research/thread-flees-its-own-waste.webp)).
+
+So a thread gives off a trace of something it flees. It builds up around the thread, the particles turn away from it, and the thread
+breaks and moves off to cleaner ground, again and again. Every rule acts on one particle and what it senses. The leak is tiny, arises by mutation and is inherited,
+and no rule mentions bodies. It is the nearest thing to reproduction seen here: one body, with growth, becomes many that
+each carry their own slightly mutated genes. It is not one compact body becoming two compact ones: the pieces are thin
+threads, they also join, and how faithful each is to its parent was not measured. It was found in one specimen.
+
+**Limits.** Two threads for the two-way test and four for the rest, all TF-279 B. The thread was chosen at a step when it was already moving. One
+run has no repeat with another dish seed. That the leaked chemical is what pushes (rather than only being needed) rests on the response test. "Lasting" is judged at 2,000 steps.
+
+**A bug found along the way: the field never fades.** The notes below and the guide say a strain's reaction field fades back to plain broth where no strain
+keeps it. It does not. With every particle removed, the field grew from 7.5% of the dish to 21% over 3,000 steps. Where no recipe is present the field
+fades U back to 1 at 0.05 per step and loses V at about the same rate, which happens to be a live Gray-Scott setting (about F 0.05, k 0.065), so the pattern it left
+behind runs on by itself and spreads. That is the maze of lines and spots that fills dishes such as Amoeba K-461's. A test fix (multiply the reaction
+by how much recipe is there) makes it fade: after it, the field around a lone thread covers about 1% of the dish at 5,000 steps instead of about 20%. On 32 specimens with a
+field, over 10,000 steps, it changes size little (typically 1.00 times, 24 of 32 within 10%; three specimens ended 1.3 to 1.7 times larger, one 0.7), and the field
+covers 14% of the dish instead of 22%. It changes the look a great deal ([the same specimens as they are and with the
+fade](research/field-fades-or-not.webp)). One seed each. The fix is not in the app.
+
+**FED with matched cuts.** Each of the 34 slides was regrown as saved and on FED at two growth seeds (68 pairs), and each
+cut was a circle of exactly 4,000 slide particles (16,000 placed) on the slide's densest spot. 64 pairs had both cuts;
+two slides, Bold Blue-Teal Branches and Sparse Azure Rivers, died on FED at both seeds. Cuts ran alone for 10,000 steps
+on the same dish seed, then fed against as-saved in one dish.
+
+| Fed against the slide as saved | Fed larger | Fed smaller | About the same | Both gone |
+|---|---|---|---|---|
+| Alone, at 10,000 steps | 32 | 12 | 15 | 5 |
+| In one dish, at 10,000 steps | 33 | 11 | 15 | 5 |
+
+Averaged by slide, fed ended typically **1.35 times** larger (95% range 1.17 to 2.94; larger for 23 of the 30 slides that
+differ). But the cuts are not alike: **63 of 64 fed cuts were spread wider, over a typical 3.3 times the area**, since
+fed slides are less dense. So a third cut of 4,000 particles was taken from the as-saved slide, using the fed cut's own
+radius and thinned at random to match, with its trail thinned too:
+
+| Fed against an as-saved cut of the same spread and count | |
+|---|---|
+| Typical size at 10,000 steps | 1.00 times (95% range 0.88 to 1.27) |
+| Pairs: fed larger / smaller / about the same / both gone | 24 / 22 / 13 / 5 |
+| Fed larger, by slide | 14 of 30 that differ |
+| Fell below half of the placed particles | fed 17 of 64, spread as-saved 28, tight as-saved 34 |
+
+**Most of FED's advantage was the spread.** With the spread matched, the typical difference in size is gone. Fed cuts may
+still be less likely to collapse: in 14 pairs only the as-saved cut fell below half, against 3 where only the fed one
+did (p = 0.01, one of several comparisons, not corrected). Thinning damages the as-saved cut, so that may flatter FED.
+A spread-out cut doing better is a useful finding by itself: the as-saved cut spread wide beat the tight one by 1.45
+times (1.05 to 1.89). The two growth seeds agreed on the outcome for only 16 of 32 slides, so luck in growing matters a
+lot.
+
+**Limits.** The single-body tests used few threads and mostly one seed, and only one specimen gave the clear result. The
+finer check judges only dishes it was run on. The earlier pieces of set a and fed Bold Azure Islands have not been
+pictured again.
 
 ### What is new here, honestly
 

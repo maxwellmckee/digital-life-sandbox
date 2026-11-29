@@ -33,7 +33,7 @@ room to differ. First results: [More than one way to win](RESEARCH.md#more-than-
 | B3 | **Signals.** A cheap chemical used only to communicate, like quorum sensing in bacteria. | Strains could evolve to swarm when crowded or scatter when starving. | Medium | idea |
 | B4 | **Placed specimens start with a spread of homing and crowding**, as their set points already do. | Selection gets variation to sort from the first step, instead of waiting for mutation ([Inherited cohesion](RESEARCH.md#inherited-cohesion)). | Small | idea |
 | B5 | **Straying costs the stray.** "Lost" is measured against the kin-density minimum, as digestion is. | A particle that wanders off starves sooner itself, so homing pays the particle and not just its body. A rule change, so it needs its own test. | Small | idea |
-| B6 | **A body loosens as it grows**, for example each particle keeping to its nearest core rather than to the whole body. | The thought was that nothing makes a large body split. Its evidence (that cores split and only a shared halo holds them) did not hold up ([Corrections](RESEARCH.md#corrections-2026-11-28)), so it waits for better measurements. A rule change, so it needs describing and its own tests. | Medium | idea, on hold |
+| B6 | **A body loosens as it grows**, for example each particle keeping to its nearest core rather than to the whole body. | The thought was that nothing makes a large body split. Its evidence (that cores split and only a shared halo holds them) did not hold up ([Corrections](RESEARCH.md#corrections-2026-11-28)), and watched from its first step with a finer check no body was seen to divide ([Measuring again](RESEARCH.md#measuring-again)), so it has no evidence behind it yet. A rule change, so it needs describing and its own tests. | Medium | idea, on hold |
 
 ## C. Breeding for behavior, not just looks
 
@@ -41,7 +41,7 @@ room to differ. First results: [More than one way to win](RESEARCH.md#more-than-
 |---|---|---|---|---|
 | C1 | **A test dish for every specimen.** Each runs alone in a small standard dish for a few thousand steps; its card shows how much it moves, holds together, grows and divides. | You could see and compare how specimens behave, not only how they look. | Medium | **done** (TEST, BEHAVIOR line), ba6df22 |
 | C2 | **A diversity breeding mode for BATCH**, which fills in behaviors your collection does not have yet (novelty search, MAP-Elites) instead of steering toward past picks. | Steering toward what you liked narrows the search over time; this widens it on purpose. | Medium | idea |
-| C3 | **Breed slides under the Incubator's physics**, with real food in the Microscope. | Specimens would arrive already adapted to the dish and keep their differences. Built as BIOLOGY: FED; whether fed cuts do better in a dish needs a fair comparison (matched cuts, several seeds). | Medium to large | **done** (BIOLOGY: FED), cea15c8 |
+| C3 | **Breed slides under the Incubator's physics**, with real food in the Microscope. | Specimens would arrive already adapted to the dish and keep their differences. Built as BIOLOGY: FED; with matched cuts, most of their advantage in a dish is that fed cuts are spread wider ([Measuring again](RESEARCH.md#measuring-again)). | Medium to large | **done** (BIOLOGY: FED), cea15c8 |
 | C4 | **Let trail deposit mutate.** It is 1 in every saved slide. | Frees one gene that never varies. | Small | idea |
 
 ## D. Further out
@@ -50,8 +50,14 @@ room to differ. First results: [More than one way to win](RESEARCH.md#more-than-
 - **A secreted enzyme in place of cooperative digestion**, so cooperation becomes a public good that cheaters can
   exploit (from the emergence audit, `update_notes/`).
 - **Detecting division:** one body becoming two that both last as separate, compact bodies. **Done** (783e3b3), but it
-  cannot judge small bodies ([Looking for division](RESEARCH.md#looking-for-division)). **Next:** a finer grid, and the
-  search rerun with it.
+  cannot judge small bodies ([Looking for division](RESEARCH.md#looking-for-division)). A finer check is built and
+  tested as a research script, and the search was rerun with it ([Measuring again](RESEARCH.md#measuring-again)).
+  **Next:** put it in the app.
+- **A thread that multiplies.** One of Amoeba TF-279 B's threads, alone in a new dish, became 53 and 83 bodies; what
+  splits it is a chemical it leaks (0.3%) and flees ([What splits a thread](RESEARCH.md#what-splits-a-thread)). KEEP and
+  PLACE now carry such a trace, so a kept thread multiplies too. **Next:** measure how alike daughters are, and look in other specimens.
+- **The reaction field does not fade where no strain is** ([What splits a thread](RESEARCH.md#what-splits-a-thread)). A
+  one-line fix exists; it changes how dishes look, so it needs a decision.
 - **Using the ECOSYSTEM score to compare dishes** over long runs, to see which settings and strains make the richest
   ecosystems.
 - **Membranes:** food that must cross a body's rim. A prototype is in the dish engine, off (`ARENA.membrane`); the

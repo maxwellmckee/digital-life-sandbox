@@ -7185,7 +7185,10 @@ function founderSources(f) {
   const sp = f.specimen, area = f.spots.reduce((s, x) => s + (x.size || 1) ** 2, 0) || 1;
   if (sp.genes) {
     const n = sp.agents.dx.length;
-    return sp.meanEmit.map((e, c) => ({ decay: sp.chem.decay[c] ?? .95, diffuse: sp.chem.diffuse[c] ?? .4, ref: sp.chem.ref?.[c] ?? 4, palette: sp.chem.palettes?.[c], weight: e > .02 ? e * n * area : 0 }));
+    // A chemical comes along if it is over 2% of what the body gives off, or of the trail it leaves: a trace that fades
+    // slowly builds up, and a body can live by fleeing or following its own.
+    const trail = sp.meanEmit.map((e, c) => e / (1.0001 - (sp.chem.decay[c] ?? .95))), all = trail.reduce((a, b) => a + b, 0) || 1;
+    return sp.meanEmit.map((e, c) => ({ decay: sp.chem.decay[c] ?? .95, diffuse: sp.chem.diffuse[c] ?? .4, ref: sp.chem.ref?.[c] ?? 4, palette: sp.chem.palettes?.[c], weight: e > .02 || trail[c] > .02 * all ? e * n * area : 0 }));
   }
   return sp.g.species.slice(0, sp.g.count).map((s, k) => ({ decay: s.decay, diffuse: s.diffuse, ref: sp.refs?.[k] ?? 4, palette: sp.g.colors?.palettes[k], weight: sp.counts[k] * area }));
 }

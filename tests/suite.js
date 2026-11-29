@@ -406,6 +406,41 @@
       return { ok: !wrong.length, detail: wrong.length ? wrong.join('; ') : `older dish all 1; new dish after 1,500 steps homing ${inherited.homing.toFixed(3)}, crowding ${inherited.crowding.toFixed(3)}, spread ${inherited.spread.toFixed(2)}; a kept body brings its own (${lo.toFixed(2)} to ${hi.toFixed(2)}); older files open at 1` };
     },
 
+    // A kept body brings a chemical it gives off only a trace of when that chemical fades slowly enough to build up, and
+    // leaves out a trace that fades fast. Placed again, its particles still give the trace off and the dish still fades it
+    // as slowly as it did at home.
+    async 'A kept body keeps its traces'() {
+      const wrong = [];
+      const picks = (meanEmit, decay) => founderSources({ specimen: { genes: new Float32Array(1), agents: { dx: [0, 0] }, meanEmit, chem: { decay, diffuse: [], ref: [], palettes: [] } }, spots: [{ size: 1 }] }).map(x => x.weight > 0 ? 1 : 0).join('');
+      const faint = [.985, .003, .003, .003, .003, .003], expect = (got, want, what) => { if (got !== want) wrong.push(`${what}: kept ${got}, expected ${want}`); };
+      expect(picks(faint, [.889, .999, .94, .95, .95, .95]), '110000', 'a trace that fades slowly');
+      expect(picks(faint, [.889, .95, .94, .95, .95, .95]), '100000', 'a trace that fades fast');
+      expect(picks([.7, .3, 0, 0, 0, 0], [.999, .5, .5, .5, .5, .5]), '110000', 'two chemicals given off in bulk');
+      expect(picks([1, 0, 0, 0, 0, 0], [.999, .999, .999, .999, .999, .999]), '100000', 'chemicals not given off');
+      await freshDish('s', 31);
+      Object.assign(arena.params, { drift: 0 });
+      await foundAt(fx.a, .5, .5, 1); await idle();
+      await DL.arenaAdvance(300); await census();
+      const f = arena.founders[0], big = f.track.bodies.reduce((m, b) => b.mass > m.mass ? b : m);
+      await keepAt(big.cx, big.cy, Math.min(big.r, .25)); await idle();
+      const kept = DL.drawer.items[0].specimen, kn = kept.agents.dx.length;
+      kept.meanEmit = [.997, .003, 0, 0, 0, 0];
+      kept.chem = { decay: [.9, .999, .95, .95, .95, .95], diffuse: [.4, .4, .4, .4, .4, .4], ref: [4, 4, 4, 4, 4, 4], palettes: kept.chem.palettes };
+      for (let j = 0; j < kn; j++) for (let c = 0; c < 6; c++) kept.genes[j * GENE_IN + 8 + c] = [.997, .003, 0, 0, 0, 0][c];
+      await freshDish('s', 32);
+      Object.assign(arena.params, { drift: 0 });
+      await foundAt(kept, .5, .5, 1); await idle();
+      const gu = new Uint32Array(await readBack(arena.genes, arena.sim.q.agents * 64)), pos = new Float32Array(await readBack(arena.sim.agentBuf, arena.sim.q.agents * 16));
+      let n = 0, trace = 0;
+      for (let i = 0; i < arena.sim.q.agents; i++) if (pos[i * 4] >= 0) { n++; trace += unpack6(gu, i * 16 + 8)[1]; }
+      const map = arena.founders[0].map;
+      if (map[1] < 0) wrong.push('the trace got no chemical in the new dish');
+      else if (Math.abs(arena.channels[map[1]].decay - .999) > 1e-6) wrong.push(`its chemical fades at ${arena.channels[map[1]].decay}, not .999`);
+      if (!n || Math.abs(trace / n - .003) > .0005) wrong.push(`placed particles give off ${(trace / Math.max(1, n)).toFixed(4)} of it, not .003`);
+      Object.assign(arena.params, defaults(ARENA_PARAMS));
+      return { ok: !wrong.length, detail: wrong.length ? wrong.join('; ') : `a slow trace (fading .999) comes along, a fast one does not; ${n} placed particles give off .003 of it` };
+    },
+
     // Predators: particles start with a spread of hunting; hunters bite what is in front of them, by how unlike their own
     // its smell is, so strains bite each other and hardly themselves; a kept body brings its hunting; an older dish file,
     // without a second gene record, opens with no one hunting.

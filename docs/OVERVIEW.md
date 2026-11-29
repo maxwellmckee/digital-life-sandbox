@@ -114,23 +114,26 @@ inward) exists for research and is off. Details: [ARCHITECTURE: How it works](AR
 from living bodies; energy only from food; lasting individuals rather than mush; competition, coexistence and
 predators; and cell-like structures that form on their own and are found and scored.
 
-**Built, but not settled:** slides grown on real food (FED): the first comparison did not match cut sizes, so how much
-it helps in a dish is unknown. And a division check that rejects look-alikes but cannot judge small bodies. Several
-claims made about both were corrected on 2026-11-28 ([Corrections](RESEARCH.md#corrections-2026-11-28)).
+**Built, but not settled:** slides grown on real food (FED): with matched cuts, most of their advantage is that fed cuts
+are spread wider; whether they also collapse less is open. And a division check in the app that rejects look-alikes but
+is blind to small bodies; a finer research check is not. Several earlier claims were corrected on 2026-11-28
+([Corrections](RESEARCH.md#corrections-2026-11-28), [Measuring again](RESEARCH.md#measuring-again)).
 
 **Not yet:** whole bodies that divide; homeostasis, an inside that a cell maintains; membrane material made by the
-particles; cell types; open-ended evolution. Division has been the main hunt. None
-has been seen that the current check can judge, and why is an open question. The whole story, with pictures:
+particles; cell types; open-ended evolution. Division has been the main hunt. No compact body has been seen to grow and
+divide. The nearest thing is a thread of one specimen that becomes many, because it leaks a trace of a chemical it
+flees; the rules that do it act on single particles. The whole story, with pictures:
 [The search for division](DIVISION.md).
 
 ## Where it is headed
 
-1. **Measure properly first:** a division check that can see small bodies, K-461 watched closely from its first step,
-   and the FED comparison redone with matched cuts, several seeds and more combinations of specimens.
-2. **Breeding on FED across generations**, so selection itself can favor whatever divides.
-3. **Particles with two modes** ([IDEAS B1](IDEAS.md)), the first step toward cell types such as a rim and a core.
-4. Further out: membrane material made by the particles, and long runs judged for open-ended evolution. **A body that
-   loosens as it grows** ([IDEAS B6](IDEAS.md)) is on hold until its evidence is checked.
+1. **Build on the thread that multiplies:** measure how alike daughters are, and look for the same in other specimens
+   (a kept thread now multiplies too, since KEEP carries what it leaks).
+2. **The finer division check in the app**, so small and thin bodies are judged.
+3. **Breeding on FED across generations**, so selection itself can favor whatever divides.
+4. **Particles with two modes** ([IDEAS B1](IDEAS.md)), the first step toward cell types such as a rim and a core.
+5. Further out: membrane material made by the particles, and long runs judged for open-ended evolution. **A body that
+   loosens as it grows** ([IDEAS B6](IDEAS.md)) has no evidence behind it yet.
 
 ## How we work
 
@@ -139,7 +142,7 @@ has been seen that the current check can judge, and why is an open question. The
 - **Measure before changing.** Big questions get a research run first (on copies, never your real saves), across many
   specimens rather than the same few, with pictures. Results, including failures, go into
   [RESEARCH.md](RESEARCH.md), a notebook kept in order.
-- **Nothing breaks quietly.** The test suite (`.\tests\run.ps1`, now 19 checks) runs before every commit, and old saves
+- **Nothing breaks quietly.** The test suite (`.\tests\run.ps1`, now 20 checks) runs before every commit, and old saves
   and dishes keep opening exactly as they were saved.
 - **Ideas are tracked** in [IDEAS.md](IDEAS.md) with letters and numbers (A3, B6, C3...). Naming one is the quickest
   way to steer: "let's do B6".

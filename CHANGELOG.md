@@ -4,6 +4,15 @@ What changed, newest first. Each entry is a commit on `main`.
 
 ## Unreleased
 
+- **A kept body keeps its traces.** KEEP and PLACE carried only chemicals over 2% of what a body gives off. A trace that
+  fades slowly can build up and matter, so one now also comes along if it is over 2% of the trail the body leaves. Of 42 saved specimens, two kept ones change slightly. A check covers it.
+- **Measured again (research).** A finer division check, tested on made-up bodies and on bodies cut
+  by hand, was run over K-461, every saved specimen, 12 pairs and the earlier dishes, and the FED comparison was redone
+  with matched cuts. K-461 never divided; no compact body was seen to grow and divide; most of FED's advantage is that
+  its cuts are spread wider; and one specimen's threads become many. What splits them is a chemical they leak a trace of
+  and flee, shown in both directions. Found along the way: KEEP and PLACE dropped a body's small emissions (fixed, below),
+  and a reaction field does not fade where no strain is. Details and figures: RESEARCH.md, "Measuring again" and "What splits a thread",
+  and docs/DIVISION.md.
 - **Corrections.** Several published claims about division, FED and the membrane prototype were wrong or overstated.
   They are fixed in the docs and help, and listed in RESEARCH.md, "Corrections (2026-11-28)".
 - **The big picture.** docs/OVERVIEW.md explains the project in ten minutes: the rules of the game (bottom-up only),
