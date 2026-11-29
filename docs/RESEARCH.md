@@ -1134,7 +1134,7 @@ before they were trusted. Short answers: K-461 never divided; no body was seen g
 test; most of FED's advantage is that its cuts are spread thinner; and one specimen's threads do multiply, because they
 flee a chemical they leak.
 
-**A finer division check** (research only, not in the app) follows particles rather than 20-pixel squares. It draws bodies
+**A finer division check** (research only, not in the app; `tests/research/fine-tracker.js`) follows particles rather than 20-pixel squares. It draws bodies
 on a 5-pixel grid (bodies of 60 particles or more) and remembers which body each particle belonged to, so two bodies
 that touch keep their own identities until they have been one for 2,000 steps. A split counts if both pieces are apart
 2,000 steps later, the smaller holds at least 15% of the two, and both are compact (the largest disc that fits inside,

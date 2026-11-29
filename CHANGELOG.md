@@ -7,6 +7,9 @@ What changed, newest first. Each entry is a commit on `main`.
 - **A kept body keeps its traces.** KEEP and PLACE carried only chemicals over 2% of what a body gives off. A trace that
   fades slowly can build up and matter, so one now also comes along if it is over 2% of the trail the body leaves. Of 42
   saved specimens, two kept ones change slightly. A check covers it.
+- **The finer division check is in the repo**, with the scripts behind the latest findings and a README, in
+  `tests/research`. The suite runs its made-up cases: it sees a body parting from 300 particles up and turns down seven
+  look-alikes, and each of its four tests is needed by one of them.
 - **The reaction field fades where no strain is.** It was meant to fade back to plain broth there, but it carried on by
   itself and filled dishes with a maze of lines and spots that belongs to no body. New dishes fade it. Dishes saved
   before open with the old rule and keep their field. Specimens with a field ask for a new test (TEST ALL); those

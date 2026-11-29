@@ -637,6 +637,20 @@
     // BIOLOGY: FED. A fed slide repeats exactly; with the default FOOD it lives on part of its agent places, not all and
     // not none; and with no regrowth, everything it holds (broth, matter and energy) only falls, by at least the cost
     // of living.
+    // The finer division check (tests/research/fine-tracker.js) on made-up particles: it sees a disc parting into two from
+    // 300 particles up, and turns down every look-alike. This is what its "no division" is worth.
+    async 'Finer division check'() {
+      const c = fineTrackerCases(), wrong = [], small = [];
+      for (const [name, tiers] of Object.entries(c.positives)) {
+        const n = +name.split(' ')[0], radius = +name.split('radius ')[1].split(',')[0];
+        if (n >= 300 && tiers[0] < 1) wrong.push(`missed ${name}`);
+        if (n >= 300 && radius >= 12 && tiers[3] < 1) wrong.push(`${name} failed the shape test`);
+        if (n < 300 && tiers[3] < 1) small.push(name);
+      }
+      for (const [name, tiers] of Object.entries(c.negatives)) if (tiers[3]) wrong.push(`${name} counted as a division`);
+      return { ok: !wrong.length, detail: wrong.length ? wrong.join('; ') : `sees a disc parting from 300 particles, rejects ${Object.keys(c.negatives).length} look-alikes (below 300: ${small.length} of ${Object.keys(c.positives).filter(k => +k.split(' ')[0] < 300).length} not seen)` };
+    },
+
     async 'Fed slides'() {
       const g = cloneGenome(st);
       g.seed = 4242; g.count = 1; g.field = { ...g.field, on: false }; g.walls = null; g.body = null; g.spawns = null;

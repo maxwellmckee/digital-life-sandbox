@@ -51,7 +51,7 @@ room to differ. First results: [More than one way to win](RESEARCH.md#more-than-
   exploit (from the emergence audit, `update_notes/`).
 - **Detecting division:** one body becoming two that both last as separate, compact bodies. **Done** (783e3b3), but it
   cannot judge small bodies ([Looking for division](RESEARCH.md#looking-for-division)). A finer check is built and
-  tested as a research script, and the search was rerun with it ([Measuring again](RESEARCH.md#measuring-again)).
+  tested as a research script (`tests/research/fine-tracker.js`), and the search was rerun with it ([Measuring again](RESEARCH.md#measuring-again)).
   **Next:** put it in the app.
 - **A thread that multiplies.** One of Amoeba TF-279 B's threads, alone in a new dish, became 53 and 83 bodies; what
   splits it is a chemical it leaks (0.3%) and flees ([What splits a thread](RESEARCH.md#what-splits-a-thread)). KEEP and

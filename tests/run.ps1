@@ -69,6 +69,8 @@ try {
       }
     }
   }
+  # The finer division check and its made-up cases, which the suite runs (tests/research).
+  foreach ($f in 'fine-tracker.js', 'fine-tracker-cases.js') { $null = Invoke-Page ([IO.File]::ReadAllText((Join-Path $PSScriptRoot "research\$f")) + "`n;0") }
   Write-Output (Invoke-Page $suite)
   $setup = Invoke-Page 'window.__suite.setup()'
   Write-Output ("SETUP  " + $setup.detail)
