@@ -35,7 +35,7 @@ still carries the third and fourth. What was measured afterwards, with a finer c
   least one piece at 0.01 or under, and the others reached 0.22.
 - **"Starved":** set a's collapse was put down to starvation, but 2.7 times the food did not stop it.
 - **"The field fades back to plain broth where no strain keeps it":** it does not. It carries on by itself
-  ([What splits a thread](#what-splits-a-thread)). Found later the same day.
+  ([What splits a thread](#what-splits-a-thread)). Found, and fixed for new dishes, later the same day.
 
 ## The central idea
 
@@ -272,7 +272,7 @@ By the shape measure used above, the eight bodies' average likeness to themselve
 
 **How it works.** A cut from an organism with a reaction field takes the field from under the body, with the same soft edge as its trail. It also takes the field's recipe: the feed and kill rates of its Gray-Scott reaction, and how strongly its trails seed it. Each species records how strongly it followed or fled the field, on the dish's trail scale. The dish runs its own Gray-Scott field on the food grid, 480×270 like the Microscope's. A specimen placed at its true size lands with its field cells exactly on the dish's. A copy placed smaller has its field spread less, so the pattern shrinks with the body.
 
-The dish has no single recipe. Each particle carries its strain's recipe as a number into a small table and gives the recipe off where it lives, into maps that blur and fade like a trail. Each cell runs the recipe given off there, so a strain's field runs where the strain is, follows it as it moves, and fades back to plain broth where no strain keeps it. (That last part was wrong: where no strain is, the field carries on by itself. See
+The dish has no single recipe. Each particle carries its strain's recipe as a number into a small table and gives the recipe off where it lives, into maps that blur and fade like a trail. Each cell runs the recipe given off there, so a strain's field runs where the strain is, follows it as it moves, and fades back to plain broth where no strain keeps it. (That last part was wrong until 2026-11-28: where no strain was, the field carried on by itself. See
 [What splits a thread](#what-splits-a-thread).) Strains with different fields can share the dish. Each species' trail seeds the field scaled by a third of its typical level at home, as the Microscope scales it, so a long-lasting trail doesn't seed more than a fleeting one.
 
 **Result.** Eight bodies from organisms with a field were run for 2,500 steps and compared with the same body alone at home, its field cut along with it ([sheet](research/field-carried.webp)):
@@ -1238,7 +1238,11 @@ behind runs on by itself and spreads. That is the maze of lines and spots that f
 by how much recipe is there) makes it fade: after it, the field around a lone thread covers about 1% of the dish at 5,000 steps instead of about 20%. On 32 specimens with a
 field, over 10,000 steps, it changes size little (typically 1.00 times, 24 of 32 within 10%; three specimens ended 1.3 to 1.7 times larger, one 0.7), and the field
 covers 14% of the dish instead of 22%. It changes the look a great deal ([the same specimens as they are and with the
-fade](research/field-fades-or-not.webp)). One seed each. The fix is not in the app.
+fade](research/field-fades-or-not.webp)). One seed each.
+
+**Now in the app.** New dishes have the fade. A dish saved before it opens with the old rule and keeps its field (all 8 copies of saved dishes opened kept
+theirs), the same way older dishes keep their other rules. Specimens with a reaction field were tested under the older
+rule, so their BEHAVIOR lines ask for a new test; those without one keep theirs, as the fade changes nothing for them. A check covers both.
 
 **FED with matched cuts.** Each of the 34 slides was regrown as saved and on FED at two growth seeds (68 pairs), and each
 cut was a circle of exactly 4,000 slide particles (16,000 placed) on the slide's densest spot. 64 pairs had both cuts;

@@ -32,7 +32,7 @@
   async function freshDish(size = 's', seed = 31) {
     DL.goRoom('incubator'); await sleep(100);
     arena.founders = []; arena.rows = null; arena.origin = null; arena.dishId = null; arena.seed = seed;
-    Object.assign(arena.params, defaults(ARENA_PARAMS), { cohesion: 1 });
+    Object.assign(arena.params, defaults(ARENA_PARAMS), { cohesion: 1, fade: 1 });
     await setDishSize(size); await idle();
     resetArena();
   }
@@ -62,7 +62,7 @@
     async 'Incubator fingerprint'() {
       const run = async () => {
         await freshDish('s', 31);
-        Object.assign(arena.params, { food: .75 * (.006 / ARENA.regrow), patches: 0, foods: 1, cohesion: 0, hunting: 0 });
+        Object.assign(arena.params, { food: .75 * (.006 / ARENA.regrow), patches: 0, foods: 1, cohesion: 0, hunting: 0, fade: 0 });
         await foundAt(fx.a, .5, .5, 1); await idle();
         await foundAt(fx.b, .3, .45, .5); await idle();
         await DL.arenaAdvance(300);
@@ -441,6 +441,44 @@
       return { ok: !wrong.length, detail: wrong.length ? wrong.join('; ') : `a slow trace (fading .999) comes along, a fast one does not; ${n} placed particles give off .003 of it` };
     },
 
+    // A strain's reaction field fades once no strain is there, and a dish saved before that rule keeps its field running.
+    async 'The field fades where no strain is'() {
+      const wrong = [];
+      // Spots of living chemical in an empty dish, with no particle anywhere.
+      const run = async fade => {
+        await freshDish('s', 31);
+        Object.assign(arena.params, { fade });
+        const { gw, gh } = arena.d, data = new Float32Array(gw * gh * 4);
+        for (let k = 0; k < gw * gh; k++) { data[k * 4] = 1; data[k * 4 + 3] = 1; }
+        for (let q = 0; q < 9; q++) { const cx = gw / 2 + (q % 3 - 1) * 45, cy = gh / 2 + ((q / 3 | 0) - 1) * 45; for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) if (x * x + y * y <= 36) { const k = ((cy + y | 0) * gw + (cx + x | 0)) * 4; data[k] = .5; data[k + 1] = .3; } }
+        for (const t of arena.rd) device.queue.writeTexture({ texture: t }, data, { bytesPerRow: gw * 16 }, [gw, gh]);
+        const share = async () => { const f = await readRegion(arena.rd[0], 0, 0, gw, gh); let n = 0; for (let k = 0; k < gw * gh; k++) if (f[k * 4 + 1] > .05) n++; return n / (gw * gh); };
+        const before = await share();
+        await DL.arenaAdvance(1500);
+        return { before, after: await share() };
+      };
+      const fades = await run(1), carries = await run(0);
+      if (fades.before < .003) wrong.push(`there was no field to fade (${fades.before.toFixed(3)})`);
+      if (fades.after > .0005) wrong.push(`the field did not fade (${fades.before.toFixed(3)} to ${fades.after.toFixed(3)})`);
+      if (carries.after < .01) wrong.push(`an older dish lost its field (${carries.before.toFixed(3)} to ${carries.after.toFixed(3)})`);
+      // A dish saved before the rule opens with it off; a new one keeps it on.
+      await freshDish('s', 31);
+      await foundAt(fx.a, .5, .5, .5); await idle();
+      await DL.arenaAdvance(20);
+      await saveDish(); await idle();
+      const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('dishes');
+      const meta = JSON.parse(await (await (await dir.getFileHandle(arena.dishId + '.json')).getFile()).text()), file = await (await dir.getFileHandle(arena.dishId + '.dldish')).getFile();
+      const { fade: _, ...older } = meta.params;
+      await restoreDish({ ...meta, params: older }, file);
+      const old = arena.params.fade;
+      await restoreDish(meta, file);
+      if (old !== 0) wrong.push(`a dish saved before the rule opened with the field fading (${old})`);
+      if (arena.params.fade !== 1) wrong.push('a new dish lost the rule when saved');
+      arena.origin = null; arena.dishId = null;
+      Object.assign(arena.params, defaults(ARENA_PARAMS));
+      return { ok: !wrong.length, detail: wrong.length ? wrong.join('; ') : `after 1,500 steps with no particles the field covers ${(fades.after * 100).toFixed(2)}% (older dishes ${(carries.after * 100).toFixed(0)}%, from ${(fades.before * 100).toFixed(0)}%)` };
+    },
+
     // Predators: particles start with a spread of hunting; hunters bite what is in front of them, by how unlike their own
     // its smell is, so strains bite each other and hardly themselves; a kept body brings its hunting; an older dish file,
     // without a second gene record, opens with no one hunting.
@@ -554,7 +592,8 @@
         [{ ...ring, pieces: 0, grows: .6 }, 'Spreads out thinly, stays put and slims down.'],
       ];
       for (const [r, want] of expect) { const got = line({ steps: BEHAVIOR.steps, ...r }); if (got !== want) wrong.push(`"${got}" should read "${want}"`); }
-      if (behaviorLine({ behavior: { ...ring, rules: BEHAVIOR.rules - 1 } }) === line(ring)) wrong.push('an out-of-date result is shown as current');
+      if (behaviorLine({ field: {}, behavior: { ...ring, rules: BEHAVIOR.rules - 1 } }) === line(ring)) wrong.push('an out-of-date result is shown as current');
+      if (behaviorLine({ field: null, behavior: { ...ring, rules: 2 } }) !== line(ring)) wrong.push('a result without a field was thrown out');
       return { ok: !wrong.length, detail: wrong.length ? wrong.join('; ') : `the dish came back exactly; ${fx.a.name}: "${behaviorLine(items[0].meta)}"` };
     },
 

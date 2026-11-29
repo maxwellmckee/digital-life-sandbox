@@ -122,8 +122,9 @@ with that fixed, eight of eight kept threads multiply (64 to 86 bodies) in a bra
 
 <p align="center"><img src="research/thread-flees-its-own-waste.webp" alt="One thread placed in a brand new dish: as it is, it becomes 15 bodies by 8,000 steps and 83 by 25,000; with its response to one chemical switched off it grows into one long thread and stays one body" width="100%"></p>
 
-While looking for the cause, a bug came up: a strain's reaction field does not fade where no strain is, so it fills
-dishes with a maze of lines and spots that is not part of any body. It plays no part in the multiplying.
+While looking for the cause, a bug came up: a strain's reaction field did not fade where no strain is, so it filled
+dishes with a maze of lines and spots that is not part of any body. It plays no part in the multiplying. New dishes now
+fade it; a dish saved before keeps its field.
 
 <p align="center"><img src="research/field-fades-or-not.webp" alt="Six specimens after 10,000 steps, as they are and with the field made to fade: K-461 and Fluvia DF-723 A lose most of the maze around them, and the rest change less" width="100%"></p>
 
@@ -147,7 +148,6 @@ dishes with a maze of lines and spots that is not part of any body. It plays no 
   than others. That is what selection needs.
 - **Does it happen in other specimens?** Look for strains that leak something they flee, or give some the leak.
 - **The finer check in the app**, so DIVISIONS can judge small and thin bodies.
-- **The field that never fades** is a bug with a fix in hand, but the fix changes how dishes look.
 - **Breeding on FED across generations**, with a fairer aim than size; matched cuts show FED mostly gives wider cuts.
 - **A body that loosens as it grows** ([IDEAS](IDEAS.md), B6) has no evidence behind it yet.
 - **Membrane material made by the particles themselves** ([IDEAS](IDEAS.md), further out).

@@ -1540,7 +1540,7 @@ struct Arena {
   hunger: f32, drift: f32, crowd: f32, sigma: f32,
   eat: f32, regrow: f32, wear: f32, veins: f32,
   scale: f32, homing: f32, spread: f32, veinFlow: f32,
-  foods: f32, cohesion: f32, hunting: f32, pad6: f32,
+  foods: f32, cohesion: f32, hunting: f32, fade: f32,
   // Membrane research (ARENA.membrane), all off at 0: how much crowding shades regrowth, how much it blocks flow, how
   // much food a rim particle pumps in a step, and the energy it pays per unit pumped.
   membrane: vec4f,
@@ -2251,7 +2251,9 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
   let spread = select(1.0, clamp(textureLoad(recB, c, 0).r * inv, 0.1, 1.0), w > 0.01);
   let u = here.x;
   let v = here.y;
-  let react = u * v * v;
+  // The reaction needs a strain's recipe, so the field fades where no strain is. Otherwise it carries on by itself there:
+  // U goes back to 1 and V dies at just the rates of a live Gray-Scott setting. A dish saved before keeps its field.
+  let react = u * v * v * select(1.0, present, arena.fade > 0.5);
   let seed = seeding * 0.04 * trailLevel(c) * u;
   var nu = u + DU * spread * lap.x - react + feed * (1.0 - u) - seed;
   var nv = v + DV * spread * lap.y + react - (feed + kill) * v + seed;
@@ -6989,7 +6991,7 @@ function setArenaSettings(values, message) {
   flash(message);
 }
 const arena = {
-  sim: null, d: null, dish: 's', seed: newSeed(), founders: [], params: { ...defaults(ARENA_PARAMS), foods: 1, cohesion: 1 }, keepRadius: .18, fcur: 0, busy: false,
+  sim: null, d: null, dish: 's', seed: newSeed(), founders: [], params: { ...defaults(ARENA_PARAMS), foods: 1, cohesion: 1, fade: 1 }, keepRadius: .18, fcur: 0, busy: false,
   placing: null, keeping: false, history: [], census: null, censusPending: false, nextCensusAt: 0, channels: [], task: '',
   clearArmed: 0, chart: 'bodies', open: -1, rows: null,
   lit: -1, glow: 0, glowLineage: -1, // The strain pointed at in the list, and how far its highlight has faded in.
@@ -7304,6 +7306,7 @@ function writeArenaUniforms(s, now, view = st.view) {
   af[16] = 1; af[17] = rules.homing ? p.homeo : 0; af[18] = ARENA.spread; af[19] = ARENA.veinFlow;
   af[20] = p.foods === 2 ? 2 : 1;
   af[21] = p.cohesion ? 1 : 0;
+  af[23] = p.fade ? 1 : 0;
   af[22] = p.hunting || 0;
   const mb = ARENA.membrane;
   af[24] = mb.shade; af[25] = mb.block; af[26] = mb.pump; af[27] = mb.cost;
@@ -8376,6 +8379,7 @@ function arenaClear() {
   arena.dishId = null;
   arena.seed = newSeed();
   arena.params.cohesion = 1;
+  arena.params.fade = 1;
   arena.startPicture = null;
   running = false; // A new dish waits for PLAY.
   Object.assign(ARENA.membrane, MEMBRANE_OFF);
@@ -9138,9 +9142,9 @@ async function putDish(meta, raw) {
     };
   });
   Object.assign(arena, { rows: null, open: -1, seed: meta.seed, recipes: meta.recipes.map(rc => ({ ...rc })), history: meta.history.map(e => ({ ...e })) });
-  // A dish from before PATCHES, FOODS, inherited cohesion or HUNTING runs on as it did: even food, one food, fixed
-  // cohesion, no hunting.
-  Object.assign(arena.params, { patches: 0, foods: 1, cohesion: 0, hunting: 0 }, meta.params);
+  // A dish from before PATCHES, FOODS, inherited cohesion, HUNTING or the fading field runs on as it did: even food, one
+  // food, fixed cohesion, no hunting, and a field that carries on where no strain is.
+  Object.assign(arena.params, { patches: 0, foods: 1, cohesion: 0, hunting: 0, fade: 0 }, meta.params);
   // The membrane prototype is on only for a dish saved with it.
   Object.assign(ARENA.membrane, MEMBRANE_OFF, meta.membrane || {});
   device.queue.writeBuffer(arena.econ, arena.d.econ.clock * 4, new Uint32Array([meta.step]));
@@ -9193,9 +9197,11 @@ async function openDish(item) {
    the Incubator's rules change (when its fingerprint test needs a new value), and older results then ask for a new test. */
 // The test dish keeps the food it has always had: FOOD 0.5 at today's sunlight is FOOD 0.75 at the rate the tests were
 // first run at (0.006), so results from before stay current.
-const BEHAVIOR = { rules: 2, steps: 5000, every: 250, seed: 7357, dish: 's', settings: { food: .5, patches: .5, foods: 1, cohesion: 1, hunting: 0 }, piece: .05 };
+const BEHAVIOR = { rules: 3, steps: 5000, every: 250, seed: 7357, dish: 's', settings: { food: .5, patches: .5, foods: 1, cohesion: 1, hunting: 0, fade: 1 }, piece: .05 };
 const tests = { running: false, stop: false, done: 0, total: 0, name: '' };
-const behaviorCurrent = meta => meta?.behavior?.rules === BEHAVIOR.rules;
+// Rules 3 changed only what a reaction field does where no strain is, so a specimen without a field keeps its rules 2
+// result.
+const behaviorCurrent = meta => meta?.behavior?.rules === BEHAVIOR.rules || (meta?.behavior?.rules === 2 && !meta.field);
 // One sentence from a test's measures, for a specimen's card: its form, how far it travels, how its size changes, and
 // whether its reaction field spreads. The cut-offs are in BEHAVIOR_WORDS.
 const BEHAVIOR_WORDS = { solid: .7, ring: .3, stretch: 2.5, many: 4, travel: [120, 300, 500], size: [.2, .5, .8, 1.25, 2], field: .5 };

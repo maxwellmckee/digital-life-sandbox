@@ -55,9 +55,9 @@ room to differ. First results: [More than one way to win](RESEARCH.md#more-than-
   **Next:** put it in the app.
 - **A thread that multiplies.** One of Amoeba TF-279 B's threads, alone in a new dish, became 53 and 83 bodies; what
   splits it is a chemical it leaks (0.3%) and flees ([What splits a thread](RESEARCH.md#what-splits-a-thread)). KEEP and
-  PLACE now carry such a trace, so a kept thread multiplies too. **Next:** measure how alike daughters are, and look in other specimens.
-- **The reaction field does not fade where no strain is** ([What splits a thread](RESEARCH.md#what-splits-a-thread)). A
-  one-line fix exists; it changes how dishes look, so it needs a decision.
+  PLACE now carry such a trace (c5448c4), so a kept thread multiplies too. **Next:** measure how alike daughters are, and look in other specimens.
+- **The reaction field did not fade where no strain is** ([What splits a thread](RESEARCH.md#what-splits-a-thread)).
+  **Done** for new dishes; a dish saved before keeps its field.
 - **Using the ECOSYSTEM score to compare dishes** over long runs, to see which settings and strains make the richest
   ecosystems.
 - **Membranes:** food that must cross a body's rim. A prototype is in the dish engine, off (`ARENA.membrane`); the

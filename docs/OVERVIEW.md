@@ -142,7 +142,7 @@ flees; the rules that do it act on single particles. The whole story, with pictu
 - **Measure before changing.** Big questions get a research run first (on copies, never your real saves), across many
   specimens rather than the same few, with pictures. Results, including failures, go into
   [RESEARCH.md](RESEARCH.md), a notebook kept in order.
-- **Nothing breaks quietly.** The test suite (`.\tests\run.ps1`, now 20 checks) runs before every commit, and old saves
+- **Nothing breaks quietly.** The test suite (`.\tests\run.ps1`, now 21 checks) runs before every commit, and old saves
   and dishes keep opening exactly as they were saved.
 - **Ideas are tracked** in [IDEAS.md](IDEAS.md) with letters and numbers (A3, B6, C3...). Naming one is the quickest
   way to steer: "let's do B6".
